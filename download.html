@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Download KunPeng for Android. Free offline Chinese–English dictionary with handwriting search, stroke animations, and flashcards.">
+  <title>Download KunPeng 鲲鹏 — Android</title>
+  <link rel="icon" type="image/webp" href="assets/kunpeng_logo.webp">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kunpeng_website_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#121212' : '#ffffff';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --deep: #0a0a0a;
+      --surface: #1a1a1a;
+      --surface-mid: #1e1e1e;
+      --surface-hi: #2a2a2a;
+      --ink: #ededed;
+      --muted: #a6a6a6;
+      --subtle: #8f8f8f;
+      --primary: #ffffff;
+      --on-primary: #121212;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-soft: rgba(255, 255, 255, 0.065);
+      --glow: rgba(255, 255, 255, 0.055);
+      --shadow: rgba(0, 0, 0, 0.36);
+      --accent-blue: #1e88e5;
+      --accent-green: #43a047;
+      --accent-orange: #fb8c00;
+      --font-sans: "Quicksand", system-ui, -apple-system, sans-serif;
+      --font-cjk: "Noto Sans SC", system-ui, sans-serif;
+      --font-brush: "Ma Shan Zheng", "Noto Sans SC", serif;
+      --ease: cubic-bezier(0.22, 0.75, 0.23, 1);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #ffffff;
+      --deep: #f5f5f5;
+      --surface: #f5f5f5;
+      --surface-mid: #ededed;
+      --surface-hi: #e5e5e5;
+      --ink: #121212;
+      --muted: #525252;
+      --subtle: #666666;
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --line: rgba(0, 0, 0, 0.11);
+      --line-soft: rgba(0, 0, 0, 0.065);
+      --glow: rgba(0, 0, 0, 0.035);
+      --shadow: rgba(0, 0, 0, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 500 15px/1.68 var(--font-sans); letter-spacing: -0.006em;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: background 0.25s, color 0.25s;
+    }
+    main { flex: 1; }
+    button { font: inherit; cursor: pointer; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; }
+    img { display: block; max-width: 100%; }
+    i.ph { display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex: none; }
+    ::selection { background: var(--primary); color: var(--on-primary); }
+
+    .wrap { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+    .skip-link { position: absolute; left: -9999px; top: 12px; z-index: 120; padding: 10px 16px; border-radius: 10px; background: var(--primary); color: var(--on-primary); font-size: 13px; font-weight: 700; }
+    .skip-link:focus { left: 16px; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em; }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--primary); opacity: 0.6; }
+
+    .btn {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 22px; border: 1px solid transparent; border-radius: 13px;
+      font-size: 13.5px; font-weight: 700; white-space: nowrap;
+      transition: transform 0.22s var(--ease), border-color 0.2s, background 0.2s, box-shadow 0.22s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn i { font-size: 18px; }
+    .btn-main { background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 24px var(--shadow); }
+    .btn-alt { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    .btn-alt:hover { border-color: var(--muted); background: var(--surface-hi); }
+
+    /* Custom Cursor */
+    .cursor-ring, .cursor-dot {
+      pointer-events: none; position: fixed; left: 0; top: 0;
+      border-radius: 50%; z-index: 1000; opacity: 0;
+      mix-blend-mode: difference; will-change: transform, opacity;
+      transform: translate3d(-100px, -100px, 0);
+    }
+    .cursor-ring {
+      width: 34px; height: 34px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      transition: width 0.24s var(--ease), height 0.24s var(--ease), opacity 0.2s, background 0.22s, border-color 0.22s;
+    }
+    .cursor-dot { width: 6px; height: 6px; background: #ffffff; transition: opacity 0.18s, width 0.18s, height 0.18s; }
+    .cursor-ring.active { width: 54px; height: 54px; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.95); }
+    .cursor-dot.active { width: 3px; height: 3px; opacity: 0.55; }
+    .cursor-ring.pressed { width: 26px; height: 26px; background: rgba(255, 255, 255, 0.22); }
+    @media (hover: hover) and (pointer: fine) {
+      body.cursor-on, body.cursor-on a, body.cursor-on button, body.cursor-on summary { cursor: none; }
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .cursor-ring, .cursor-dot { display: none !important; }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid var(--line-soft);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: none; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); transition: transform 0.5s var(--ease); }
+    .brand:hover img { transform: rotate(-6deg) scale(1.04); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text b { font-size: 16.5px; letter-spacing: -0.03em; }
+    .brand-text small { font-family: var(--font-brush); font-size: 14px; letter-spacing: 0.06em; color: var(--muted); margin-top: 1px; }
+    .nav-links { margin-left: auto; display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 13px; color: var(--muted); font-weight: 700; transition: color 0.18s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; background: transparent; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); transition: background 0.18s, border-color 0.18s; }
+    .icon-btn:hover { background: var(--surface-hi); border-color: var(--muted); }
+    .icon-btn i { font-size: 18px; }
+    .menu-btn { display: none; }
+
+    /* Hero */
+    .dl-hero { padding: 56px 0 44px; border-bottom: 1px solid var(--line-soft); position: relative; overflow: hidden; }
+    .dl-hero::before {
+      content: "下载"; position: absolute; right: 5%; top: 50%;
+      font-family: var(--font-brush); font-size: clamp(140px, 18vw, 230px); line-height: 1;
+      color: var(--ink); opacity: 0.04; pointer-events: none; user-select: none;
+      animation: mark-drift 12s ease-in-out infinite alternate;
+    }
+    .dl-hero-inner { position: relative; z-index: 1; max-width: 720px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 18px; transition: color 0.16s; }
+    .back-link:hover { color: var(--ink); }
+    .dl-hero h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.1; letter-spacing: -0.04em; margin: 14px 0 12px; font-weight: 700; }
+    .dl-hero p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.75; max-width: 560px; }
+    .release-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 700; }
+    .chip i { font-size: 15px; color: var(--muted); }
+    .chip.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green); animation: status-pulse 2.8s ease-in-out infinite; }
+    .chip.pending::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-orange); }
+
+    /* Downloads */
+    .dl-section { padding: 48px 0 92px; }
+    .state-box { border: 1px solid var(--line); border-radius: 24px; background: var(--surface); padding: 46px 28px; text-align: center; }
+    .state-box > i { font-size: 38px; color: var(--muted); margin-bottom: 14px; }
+    .state-box h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.03em; }
+    .state-box p { margin: 0 auto 22px; color: var(--muted); max-width: 480px; font-size: 14.5px; line-height: 1.72; }
+    .state-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .rec-card {
+      border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--line));
+      border-radius: 24px; background: var(--surface);
+      padding: 28px clamp(22px, 4vw, 34px);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      box-shadow: 0 14px 36px var(--shadow);
+    }
+    .rec-info { display: flex; align-items: flex-start; gap: 16px; min-width: 0; flex: 1 1 300px; }
+    .apk-icon { width: 48px; height: 48px; border-radius: 15px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
+    .apk-icon i { font-size: 24px; }
+    .rec-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--primary); color: var(--on-primary); margin-bottom: 8px; }
+    .rec-title { font-size: 20px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .rec-desc { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .apk-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .apk-stats span { display: inline-flex; align-items: center; gap: 5px; }
+
+    .others-details { margin-top: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--deep); overflow: hidden; }
+    .others-details summary { list-style: none; cursor: pointer; padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; font-weight: 700; }
+    .others-details summary::-webkit-details-marker { display: none; }
+    .others-details summary i { transition: transform 0.2s; }
+    .others-details[open] summary i { transform: rotate(180deg); }
+    .apk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 18px 18px; }
+    .apk-card { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color 0.2s, background 0.2s; }
+    .apk-card:hover { border-color: var(--muted); background: var(--surface-mid); }
+    .apk-card h3 { font-size: 15.5px; font-weight: 700; margin: 0; }
+    .apk-card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .apk-card .btn { width: 100%; min-height: 42px; font-size: 13px; margin-top: auto; }
+
+    .notes-card { margin-top: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); padding: 26px; }
+    .notes-card h2 { margin: 0 0 12px; font-size: 18px; letter-spacing: -0.02em; }
+    .notes-body { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .notes-body h3 { color: var(--ink); margin: 16px 0 8px; font-size: 15px; }
+    .notes-body p { margin: 0 0 10px; }
+    .notes-body ul { margin: 0 0 12px; padding-left: 20px; }
+    .notes-body li { margin-bottom: 4px; }
+    .notes-body code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; padding: 1px 6px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line-soft); color: var(--ink); }
+
+    /* Footer */
+    .footer { border-top: 1px solid var(--line-soft); background: var(--deep); padding: 44px 0 0; }
+    .footer-top { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr); gap: clamp(28px, 6vw, 80px); padding-bottom: 36px; }
+    .footer-description { max-width: 340px; margin: 16px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.72; }
+    .footer-col h3 { margin: 3px 0 14px; font-size: 11px; color: var(--subtle); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+    .footer-col nav { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .footer-col a { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .footer-col a:hover { color: var(--muted); }
+    .footer-bottom { border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: 18px 0 24px; font-size: 12px; color: var(--muted); }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes mark-drift {
+      from { transform: translateY(-50%) rotate(-3deg); }
+      to { transform: translateY(-56%) rotate(3deg); }
+    }
+    @keyframes status-pulse {
+      0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-green) 16%, transparent); }
+      50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent-green) 4%, transparent); }
+    }
+    .spinning { animation: spin 1.1s linear infinite; }
+
+    @media (max-width: 880px) {
+      .wrap { width: min(100% - 40px, 720px); }
+      .nav { min-height: 66px; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 6px;
+        background: var(--bg); padding: 16px 20px 20px;
+        box-shadow: 0 18px 32px var(--shadow); border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 15px; padding: 10px 8px; border-radius: 10px; }
+      .menu-btn { display: grid; }
+      .dl-hero::before { display: none; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 32px); }
+      .dl-hero { padding: 38px 0 28px; }
+      .dl-section { padding: 32px 0 64px; }
+      .apk-grid { grid-template-columns: 1fr; }
+      .rec-card .btn, .state-actions .btn { width: 100%; }
+      .footer-top { grid-template-columns: 1fr; gap: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="KunPeng home">
+        <img src="assets/kunpeng_logo.webp" alt="" width="38" height="38">
+        <span class="brand-text">
+          <b>KunPeng</b>
+          <small lang="zh-Hans">鲲鹏</small>
+        </span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#workflow">How it works</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#feedback">Feedback</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" id="themeToggle" title="Switch theme" aria-label="Switch to light theme">
+          <i class="ph ph-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn menu-btn" type="button" id="menuToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+          <i class="ph ph-list" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="dl-hero">
+      <div class="wrap dl-hero-inner">
+        <a class="back-link" href="index.html">
+          <i class="ph ph-arrow-left" aria-hidden="true"></i> Back to KunPeng
+        </a>
+        <div><span class="eyebrow">Download</span></div>
+        <h1>Download KunPeng for Android</h1>
+        <p>Free direct download. No account needed, no ads, and ready offline right after install.</p>
+        <div class="release-meta" id="releaseMeta" aria-live="polite">
+          <span class="chip"><i class="ph ph-spinner-gap spinning" aria-hidden="true"></i> Checking latest version…</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dl-section">
+      <div class="wrap">
+        <div id="apkContainer" aria-live="polite">
+          <div class="state-box">
+            <i class="ph ph-circle-notch spinning" aria-hidden="true"></i>
+            <h2>Loading downloads…</h2>
+            <p>Checking for the latest version of KunPeng.</p>
+          </div>
+        </div>
+
+        <div class="notes-card" id="notesCard" hidden>
+          <h2>What’s new</h2>
+          <div class="notes-body" id="notesBody"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="KunPeng home">
+            <img src="assets/kunpeng_logo.webp" alt="" width="44" height="44">
+            <span class="brand-text">
+              <b>KunPeng</b>
+              <small lang="zh-Hans">鲲鹏</small>
+            </span>
+          </a>
+          <p class="footer-description">Offline Chinese–English dictionary and study companion for Android.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <nav aria-label="Explore">
+            <a href="index.html">Home</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="index.html#feedback">Feedback</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EmpyrealWhale</span>
+        <span>Android 8.0+ · Free &amp; no ads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const API_URL = 'https://api.github.com/repos/EmpyrealWhale/kunpeng/releases/latest';
+      const $ = (q) => document.querySelector(q);
+      const root = document.documentElement;
+      const store = {
+        get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+        set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+      };
+
+      /* Theme */
+      const themeToggle = $('#themeToggle');
+      function setTheme(theme) {
+        const current = theme === 'light' ? 'light' : 'dark';
+        root.dataset.theme = current;
+        const i = themeToggle?.querySelector('i');
+        if (i) i.className = current === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
+        themeToggle?.setAttribute('aria-label', `Switch to ${current === 'dark' ? 'light' : 'dark'} theme`);
+        const meta = $('meta[name="theme-color"]');
+        if (meta) meta.content = current === 'dark' ? '#121212' : '#ffffff';
+      }
+      setTheme(root.dataset.theme || store.get('kunpeng_website_theme') || 'dark');
+      themeToggle?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        store.set('kunpeng_website_theme', next);
+      });
+
+      /* Mobile Navigation */
+      const menu = $('#navLinks');
+      const toggle = $('#menuToggle');
+      function closeMenu() {
+        menu?.classList.remove('open');
+        toggle?.setAttribute('aria-expanded', 'false');
+        toggle?.setAttribute('aria-label', 'Open menu');
+        const i = toggle?.querySelector('i');
+        if (i) i.className = 'ph ph-list';
+      }
+      toggle?.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        toggle.querySelector('i').className = open ? 'ph ph-x' : 'ph ph-list';
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+      document.addEventListener('click', (e) => {
+        if (menu?.classList.contains('open') && !e.target.closest('.site-header')) closeMenu();
+      });
+      window.matchMedia('(min-width: 881px)').addEventListener?.('change', closeMenu);
+
+      /* Smooth Dual-Layer Custom Cursor */
+      const ring = $('#cursorRing');
+      const dot = $('#cursorDot');
+      if (ring && dot && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        let tx = -100, ty = -100, rx = -100, ry = -100, visible = false, raf = 0;
+        const loop = () => {
+          rx += (tx - rx) * 0.22;
+          ry += (ty - ry) * 0.22;
+          ring.style.transform = `translate3d(${rx - ring.offsetWidth / 2}px, ${ry - ring.offsetHeight / 2}px, 0)`;
+          dot.style.transform = `translate3d(${tx - dot.offsetWidth / 2}px, ${ty - dot.offsetHeight / 2}px, 0)`;
+          if (Math.abs(tx - rx) + Math.abs(ty - ry) > 0.25) raf = requestAnimationFrame(loop);
+          else raf = 0;
+        };
+        document.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          tx = e.clientX; ty = e.clientY;
+          if (!visible) {
+            rx = tx; ry = ty; visible = true;
+            ring.style.opacity = '1'; dot.style.opacity = '1';
+            document.body.classList.add('cursor-on');
+          }
+          if (!raf) raf = requestAnimationFrame(loop);
+        }, { passive: true });
+        document.addEventListener('pointerover', (e) => {
+          const hit = Boolean(e.target.closest('a, button, summary'));
+          ring.classList.toggle('active', hit);
+          dot.classList.toggle('active', hit);
+        });
+        document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') ring.classList.add('pressed'); });
+        document.addEventListener('pointerup', () => ring.classList.remove('pressed'));
+        const hideCursor = () => {
+          visible = false; ring.style.opacity = '0'; dot.style.opacity = '0';
+          ring.classList.remove('pressed', 'active'); dot.classList.remove('active');
+        };
+        document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) hideCursor(); });
+        window.addEventListener('blur', hideCursor);
+      }
+
+      /* Helpers */
+      function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '';
+        return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function classifyVariant(name) {
+        const lower = name.toLowerCase();
+        if (lower.includes('arm64-v8a')) {
+          return { rank: 1, title: 'Standard', badge: 'Recommended', desc: 'Best for most modern Android phones.' };
+        }
+        if (lower.includes('universal')) {
+          return { rank: 2, title: 'Universal', badge: 'All devices', desc: 'Compatible with all Android devices.' };
+        }
+        if (lower.includes('armeabi-v7a')) {
+          return { rank: 3, title: 'Legacy', badge: 'Older phones', desc: 'For older Android phones.' };
+        }
+        if (lower.includes('x86_64')) {
+          return { rank: 4, title: 'Desktop / Emulator', badge: '64-bit', desc: 'For virtual Android devices.' };
+        }
+        if (lower.includes('x86')) {
+          return { rank: 5, title: 'Desktop / Emulator', badge: '32-bit', desc: 'For older virtual Android devices.' };
+        }
+        return { rank: 6, title: 'Android App', badge: 'Download', desc: 'Installable Android package.' };
+      }
+
+      function renderSafeMarkdown(md) {
+        const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+        const inline = (txt) => escapeHtml(txt)
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        const out = [];
+        let inList = false;
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            continue;
+          }
+          if (/^#{1,4}\s+/.test(line)) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<h3>${inline(line.replace(/^#{1,4}\s+/, ''))}</h3>`);
+          } else if (/^[-*]\s+/.test(line)) {
+            if (!inList) { out.push('<ul>'); inList = true; }
+            out.push(`<li>${inline(line.replace(/^[-*]\s+/, ''))}</li>`);
+          } else {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<p>${inline(line)}</p>`);
+          }
+        }
+        if (inList) out.push('</ul>');
+        return out.join('');
+      }
+
+      function isSafeDownloadUrl(url) {
+        try { return new URL(url).protocol === 'https:'; } catch { return false; }
+      }
+
+      function showEmptyState() {
+        $('#releaseMeta').innerHTML = `
+          <span class="chip pending">Coming soon</span>
+          <span class="chip"><i class="ph ph-android-logo" aria-hidden="true"></i> Android 8.0+</span>
+        `;
+        $('#apkContainer').innerHTML = `
+          <div class="state-box">
+            <i class="ph ph-rocket-launch" aria-hidden="true"></i>
+            <h2>Release coming soon</h2>
+            <p>The next public download isn’t available just yet. Check back shortly, or email us if you’d like to hear when it’s ready.</p>
+            <div class="state-actions">
+              <a class="btn btn-main" href="mailto:empyrealwhale@gmail.com?subject=KunPeng%20Download%20Inquiry">
+                <i class="ph ph-envelope-simple" aria-hidden="true"></i> Email us
+              </a>
+              <a class="btn btn-alt" href="index.html">Back to home</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function showErrorState() {
+        $('#releaseMeta').innerHTML = `
+          <span class="chip"><i class="ph ph-android-logo" aria-hidden="true"></i> Android 8.0+</span>
+        `;
+        $('#apkContainer').innerHTML = `
+          <div class="state-box">
+            <i class="ph ph-cloud-slash" aria-hidden="true"></i>
+            <h2>Downloads unavailable right now</h2>
+            <p>We couldn’t load the latest release at the moment. Please try refreshing in a bit, or send us an email for help.</p>
+            <div class="state-actions">
+              <button type="button" class="btn btn-main" id="retryBtn">
+                <i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Try again
+              </button>
+              <a class="btn btn-alt" href="mailto:empyrealwhale@gmail.com?subject=KunPeng%20Download%20Help">
+                <i class="ph ph-envelope-simple" aria-hidden="true"></i> Email us
+              </a>
+            </div>
+          </div>
+        `;
+        $('#retryBtn')?.addEventListener('click', loadRelease);
+      }
+
+      async function loadRelease() {
+        try {
+          const res = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } });
+          if (res.status === 404) { showEmptyState(); return; }
+          if (!res.ok) { showErrorState(); return; }
+
+          const release = await res.json();
+          const apks = (release.assets || [])
+            .filter((a) => a.name && a.name.toLowerCase().endsWith('.apk') && isSafeDownloadUrl(a.browser_download_url))
+            .map((a) => ({ asset: a, meta: classifyVariant(a.name) }))
+            .sort((a, b) => a.meta.rank - b.meta.rank);
+
+          const tag = release.tag_name || release.name || 'Latest';
+          const date = formatDate(release.published_at);
+          $('#releaseMeta').innerHTML = `
+            <span class="chip live">${escapeHtml(tag)}</span>
+            ${date ? `<span class="chip"><i class="ph ph-calendar-blank" aria-hidden="true"></i> ${escapeHtml(date)}</span>` : ''}
+            <span class="chip"><i class="ph ph-android-logo" aria-hidden="true"></i> Android 8.0+</span>
+          `;
+
+          if (!apks.length) { showEmptyState(); return; }
+
+          const primary = apks[0];
+          const others = apks.slice(1);
+          let html = `
+            <article class="rec-card">
+              <div class="rec-info">
+                <span class="apk-icon"><i class="ph ph-android-logo" aria-hidden="true"></i></span>
+                <div>
+                  <span class="rec-badge"><i class="ph ph-star" aria-hidden="true"></i> ${escapeHtml(primary.meta.badge)}</span>
+                  <h2 class="rec-title">KunPeng for Android</h2>
+                  <p class="rec-desc">${escapeHtml(primary.meta.desc)}</p>
+                  <div class="apk-stats">
+                    <span><i class="ph ph-tag" aria-hidden="true"></i> ${escapeHtml(tag)}</span>
+                  </div>
+                </div>
+              </div>
+              <a class="btn btn-main" href="${escapeHtml(primary.asset.browser_download_url)}" download>
+                <i class="ph ph-download-simple" aria-hidden="true"></i> Download
+              </a>
+            </article>
+          `;
+
+          if (others.length) {
+            html += `
+              <details class="others-details">
+                <summary>
+                  <span>Other device versions (${others.length})</span>
+                  <i class="ph ph-caret-down" aria-hidden="true"></i>
+                </summary>
+                <div class="apk-grid">
+                  ${others.map(({ asset, meta }) => `
+                    <article class="apk-card">
+                      <h3>${escapeHtml(meta.title)}</h3>
+                      <p>${escapeHtml(meta.desc)}</p>
+                      <a class="btn btn-alt" href="${escapeHtml(asset.browser_download_url)}" download>
+                        <i class="ph ph-download-simple" aria-hidden="true"></i> Download
+                      </a>
+                    </article>
+                  `).join('')}
+                </div>
+              </details>
+            `;
+          }
+
+          $('#apkContainer').innerHTML = html;
+
+          if (release.body && release.body.trim()) {
+            $('#notesBody').innerHTML = renderSafeMarkdown(release.body.trim());
+            $('#notesCard').hidden = false;
+          }
+        } catch {
+          showErrorState();
+        }
+      }
+
+      loadRelease();
+    })();
+  </script>
+</body>
+</html>

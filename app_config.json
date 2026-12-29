@@ -1,0 +1,15 @@
+{
+  "notice": {
+    "id": "notice_feedback_v0_9_1",
+    "sectionTitle": "Notice",
+    "title": "Enjoying KunPeng?",
+    "message": "Please send us your feedback. We'd love to hear from you!",
+    "actionLabel": "Send feedback",
+    "actionUrl": "mailto:empyrealwhale@gmail.com?subject=Feedback%20for%20KunPeng%20Dictionary",
+    "minAppVersionCode": 0,
+    "dismissible": true,
+    "showNotification": true,
+    "icon": "envelope",
+    "accentColor": "blue"
+  }
+}
