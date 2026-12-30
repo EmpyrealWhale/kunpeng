@@ -20,6 +20,10 @@
     <img src="https://img.shields.io/badge/Offline-ready-222222?style=flat-square&labelColor=121212" alt="Works offline" />
     <img src="https://img.shields.io/badge/Free-no%20ads-222222?style=flat-square&labelColor=121212" alt="Free with no ads" />
   </p>
+
+  <p>
+    <a href="https://ko-fi.com/L0Y629ZLMN"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="ko-fi" /></a>
+  </p>
 </div>
 
 ---
