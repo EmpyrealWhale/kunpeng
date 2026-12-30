@@ -354,7 +354,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 EmpyrealWhale</span>
-        <span>Android 8.0+ · Free &amp; no ads</span>
+        <span>Free &amp; no ads</span>
       </div>
     </div>
   </footer>
@@ -517,8 +517,7 @@
       function showEmptyState() {
         $('#releaseMeta').innerHTML = `
           <span class="chip pending">Coming soon</span>
-          <span class="chip"><i class="ph ph-android-logo" aria-hidden="true"></i> Android 8.0+</span>
-        `;
+                  `;
         $('#apkContainer').innerHTML = `
           <div class="state-box">
             <i class="ph ph-rocket-launch" aria-hidden="true"></i>
@@ -536,8 +535,7 @@
 
       function showErrorState() {
         $('#releaseMeta').innerHTML = `
-          <span class="chip"><i class="ph ph-android-logo" aria-hidden="true"></i> Android 8.0+</span>
-        `;
+                  `;
         $('#apkContainer').innerHTML = `
           <div class="state-box">
             <i class="ph ph-cloud-slash" aria-hidden="true"></i>
@@ -573,8 +571,7 @@
           $('#releaseMeta').innerHTML = `
             <span class="chip live">${escapeHtml(tag)}</span>
             ${date ? `<span class="chip"><i class="ph ph-calendar-blank" aria-hidden="true"></i> ${escapeHtml(date)}</span>` : ''}
-            <span class="chip"><i class="ph ph-android-logo" aria-hidden="true"></i> Android 8.0+</span>
-          `;
+                      `;
 
           if (!apks.length) { showEmptyState(); return; }
 

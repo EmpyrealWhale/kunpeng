@@ -16,7 +16,6 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Android-8.0%2B-222222?style=flat-square&labelColor=121212" alt="Android 8.0+" />
     <img src="https://img.shields.io/badge/Offline-ready-222222?style=flat-square&labelColor=121212" alt="Works offline" />
     <img src="https://img.shields.io/badge/Free-no%20ads-222222?style=flat-square&labelColor=121212" alt="Free with no ads" />
   </p>
@@ -52,7 +51,7 @@ Search in **Chinese, pinyin, or English**, draw unfamiliar characters by hand, w
 1. Open the [**KunPeng download page**](https://empyrealwhale.github.io/kunpeng/download.html).
 2. Download and install the APK on your Android device (allow installing unknown apps if prompted).
 
-> Requires **Android 8.0** or newer. Everything works offline right after installation.
+> Everything works offline right after installation.
 
 ## Feedback & reports
 
